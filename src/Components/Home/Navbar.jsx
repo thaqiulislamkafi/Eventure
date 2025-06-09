@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 const Navbar = () => {
     return (
@@ -34,8 +34,8 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="flex items-center gap-5">
-                    <a className="btn btn-sm px-4 rounded-3xl">Sign In</a>
-                    <a className="btn btn-sm px-4 rounded-3xl md:flex hidden">Register</a>
+                    <Link to={'/signin'} className="btn btn-sm px-4 rounded-3xl">Sign In</Link>
+                    <Link to={'/signup'} className="btn btn-sm px-4 rounded-3xl md:flex hidden">Register</Link>
                 </div>
             </div>
         </div>
