@@ -19,7 +19,8 @@ const router = createBrowserRouter([
             },
             {
                 path : 'marathons',
-                element : <Marathons/>
+                element : <Marathons/>,
+                loader : ()=> fetch('http://localhost:3000/allevents')
             },
             {
                 path : 'dashboard',

@@ -24,7 +24,7 @@ const Body = () => {
 
 export default Body;
 
-const Event = ({ event }) => {
+export const Event = ({ event }) => {
 
     return (
         <>

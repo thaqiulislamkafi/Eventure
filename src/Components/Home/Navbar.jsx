@@ -39,8 +39,9 @@ const Navbar = () => {
                             <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay "></label>
                             <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4 max-w-1/2">
                                 {/* Sidebar content here */}
-                                <li><a>Sidebar Item 1</a></li>
-                                <li><a>Sidebar Item 2</a></li>
+                                <li><NavLink to={'/'}>Home</NavLink></li>
+                                <li><NavLink to={'/marathons'}>Marathons</NavLink> </li>
+                                <li><NavLink to={'/dashboard'}>Dashboard</NavLink></li>
                             </ul>
                         </div>
                     </div>
@@ -60,7 +61,7 @@ const Navbar = () => {
                         <div className='bg-gray-100 rounded-full p-1 tooltip tooltip-left' data-tip={user.displayName}>
                             <img className='rounded-full max-w-8' src={user.photoURL} alt="" />
                         </div>
-                        <Link onClick={handleSignOut} className="btn btn-sm px-4 rounded-3xl md:flex hidden">Sign Out</Link>
+                        <Link onClick={handleSignOut} className="btn btn-sm px-4 rounded-3xl ">Sign Out</Link>
                     </div>
 
                         :
