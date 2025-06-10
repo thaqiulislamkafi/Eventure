@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { use } from 'react';
 import { FcGoogle } from "react-icons/fc";
 import { SiGithub } from "react-icons/si";
 import { HiOutlineMail } from "react-icons/hi";
@@ -8,6 +8,7 @@ import { auth } from './Firebase/authentication';
 import Swal from 'sweetalert2';
 import { RxCross1 } from "react-icons/rx";
 import { Link, Navigate } from 'react-router';
+import { AuthContext } from './Provider/AuthProvider';
 
 const Signup = () => {
 
@@ -16,6 +17,8 @@ const Signup = () => {
     const googleProvider = new GoogleAuthProvider();
     const githubProvider = new GithubAuthProvider();
 
+    const { user, setUser } = use(AuthContext);
+
     const handleSignupWithEmail = (e) => {
 
         e.preventDefault();
@@ -23,23 +26,25 @@ const Signup = () => {
         const email = e.target.email.value;
         const password = e.target.password.value;
         const photoURL = e.target.photoURL.value;
-        const name = e.target.name.value ;
+        const name = e.target.name.value;
 
         createUserWithEmailAndPassword(auth, email, password)
             .then(res => {
                 updateProfile(auth.currentUser, {
-                    displayName : name , photoURL : photoURL
+                    displayName: name, photoURL: photoURL
                 })
-                .then(()=> {
-                    Swal.fire({
-                        title: "Good job!",
-                        text: "Successfully User Created",
-                        icon: "success"
-                    });
-                })
-                .catch(error=>console.log(error))
+                    .then(() => {
 
-                
+                        setUser({ ...user, email: email, displayName: name, photoURL: photoURL })
+                        Swal.fire({
+                            title: "Good job!",
+                            text: "Successfully User Created",
+                            icon: "success"
+                        });
+                    })
+                    .catch(error => console.log(error))
+
+
             })
             .catch(error => console.log(error))
 

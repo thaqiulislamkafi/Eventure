@@ -14,10 +14,11 @@ const AuthProvider = ({ children }) => {
         const unSubcribe = onAuthStateChanged(auth, (user)=> {
             setUser(user) ;
             setLoading(false);
+            console.log("barbar print");
         })
 
         return unSubcribe ;
-    },[])
+    },[user])
 
     const AuthData = {
         user,

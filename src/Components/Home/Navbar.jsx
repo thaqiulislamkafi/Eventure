@@ -8,6 +8,7 @@ import Swal from 'sweetalert2';
 const Navbar = () => {
 
     const { user } = use(AuthContext);
+    console.log(user)
 
     const handleSignOut = () => {
 
