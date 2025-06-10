@@ -1,7 +1,26 @@
-import React from 'react';
+import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
+import { AuthContext } from '../Provider/AuthProvider';
+import { signOut } from 'firebase/auth';
+import { auth } from '../Firebase/authentication';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
+
+    const { user } = use(AuthContext);
+
+    const handleSignOut = () => {
+
+        signOut(auth)
+            .then(() => {
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Successfully Signed Out",
+                    icon: "success"
+                });
+            })
+    }
+
     return (
         <div className='bg-base-100 shadow-sm'>
             <div className="navbar Navbar-three-colomn sora-font w-[85.94vw] mx-auto">
@@ -11,7 +30,7 @@ const Navbar = () => {
                         <div className="drawer-content">
                             {/* Page content here */}
                             <label htmlFor="my-drawer" className="btn  btn-ghost btn-circle">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
                             </label>
 
                         </div>
@@ -33,10 +52,24 @@ const Navbar = () => {
                         <li><NavLink to={'/dashboard'}>Dashboard</NavLink></li>
                     </ul>
                 </div>
-                <div className="flex items-center gap-5">
-                    <Link to={'/signin'} className="btn btn-sm px-4 rounded-3xl">Sign In</Link>
-                    <Link to={'/signup'} className="btn btn-sm px-4 rounded-3xl md:flex hidden">Register</Link>
-                </div>
+
+                {
+                    user ? <div className="flex items-center gap-3">
+
+                        <div className='bg-gray-100 rounded-full p-1 tooltip tooltip-left' data-tip={user.displayName}>
+                            <img className='rounded-full max-w-8' src={user.photoURL} alt="" />
+                        </div>
+                        <Link onClick={handleSignOut} className="btn btn-sm px-4 rounded-3xl md:flex hidden">Sign Out</Link>
+                    </div>
+
+                        :
+
+                        <div className="flex items-center gap-5">
+                            <Link to={'/signin'} className="btn btn-sm px-4 rounded-3xl">Sign In</Link>
+                            <Link to={'/signup'} className="btn btn-sm px-4 rounded-3xl md:flex hidden">Register</Link>
+                        </div>
+                }
+
             </div>
         </div>
     );

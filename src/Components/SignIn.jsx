@@ -2,10 +2,11 @@ import React from 'react';
 import { FcGoogle } from "react-icons/fc";
 import { SiGithub } from "react-icons/si";
 import { HiOutlineMail } from "react-icons/hi";
-import { GithubAuthProvider, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { GithubAuthProvider, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
 import { auth } from './Firebase/authentication';
 import Swal from 'sweetalert2';
 import { RxCross1 } from "react-icons/rx";
+import { Link, useNavigate } from 'react-router';
 
 const SignIn = () => {
 
@@ -13,12 +14,35 @@ const SignIn = () => {
 
     const googleProvider = new GoogleAuthProvider();
     const githubProvider = new GithubAuthProvider();
+    // const navigate = useNavigate()
+
+    const handleSigninWithEmail = (e) => {
+
+        e.preventDefault();
+
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+
+        signInWithEmailAndPassword(auth, email, password)
+            .then(res => {
+                console.log(res.user)
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Successfully Signed In",
+                    icon: "success"
+                });
+            })
+            .catch(error =>console.log(error))
+    }
 
     const handleGithubSignIn = () => {
 
         signInWithPopup(auth, githubProvider)
             .then((res) => {
                 console.log(res);
+                updateProfile(auth.currentUser,{
+                    displayName : auth.currentUser.providerData[0].displayName
+                })
                 Swal.fire({
                     title: "Good job!",
                     text: "Successfully Signed In",
@@ -68,7 +92,7 @@ const SignIn = () => {
 
                     <div>
                         <p className='mt-6 my-3 text-center'>Don't Have an account?</p>
-                        <button className='btn w-full rounded-4xl btn-outline btn-info '>Create an Account</button>
+                        <Link to={'/signup'} className='btn w-full rounded-4xl btn-outline btn-info '>Create an Account</Link>
                     </div>
                 </div>
 
@@ -84,20 +108,21 @@ const SignIn = () => {
                         </div>
 
                         <h3 className="font-bold text-xl text-center my-4 ">Log in</h3>
-                        <fieldset className="fieldset space-y-1 rounded-box  p-4 ">
+
+                        <form onSubmit={handleSigninWithEmail} className="fieldset space-y-1 rounded-box  p-4 ">
 
                             <div className='space-y-2'>
                                 <label className="label">Email</label>
-                                <input type="email" className="input w-full rounded-4xl" placeholder="Email" />
+                                <input type="email" className="input w-full rounded-4xl" name='email' placeholder="Email" />
                             </div>
 
                             <div className='space-y-2'>
                                 <label className="label">Password</label>
-                                <input type="password" className="input w-full rounded-4xl" placeholder="Password" />
+                                <input type="password" className="input w-full rounded-4xl" name='password' placeholder="Password" />
                             </div>
 
                             <button className="btn btn-neutral mt-4 w-full rounded-4xl">Login</button>
-                        </fieldset>
+                        </form>
 
                     </div>
                 </dialog>

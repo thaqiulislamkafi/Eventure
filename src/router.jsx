@@ -4,6 +4,7 @@ import Body from "./Components/Home/Body";
 import Marathons from "./Components/Marathons";
 import Dashboard from "./Components/Dashboard";
 import SignIn from "./Components/SignIn";
+import Signup from "./Components/Signup";
 
 
 const router = createBrowserRouter([
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
             {
                 path : '/signin',
                 element : <SignIn/>
+            },
+            {
+                path : '/signup',
+                element : <Signup/>
             }
         ]
     }
