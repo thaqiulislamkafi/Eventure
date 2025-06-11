@@ -6,44 +6,59 @@ import Dashboard from "./Components/Dashboard/Dashboard";
 import SignIn from "./Components/SignIn";
 import Signup from "./Components/Signup";
 import MyMarathons from "./Components/Dashboard/MyMarathons";
-import PrivateRoute from "./Components/Provider/PrivateRoute";
+import PrivateRoute, { Loading } from "./Components/Provider/PrivateRoute";
 import AddMarathon from "./Components/Dashboard/AddMarathon";
+import EventDetails from "./EventDetails";
 
 
 const router = createBrowserRouter([
     {
-        path : '/',
-        element : <Home/>,
-        children : [
+        path: '/',
+        element: <Home />,
+        children: [
             {
-                index : true,
-                element : <Body/>,
-                loader : ()=> fetch('http://localhost:3000/events')
+                index: true,
+                element: <Body />,
+                hydrateFallbackElement: <Loading />,
+                loader: () => fetch('http://localhost:3000/events')
             },
             {
-                path : 'marathons',
-                element : <Marathons/>,
-                loader : ()=> fetch('http://localhost:3000/allevents')
+                path: 'marathons',
+                element: <Marathons />,
+                hydrateFallbackElement: <Loading />,
+
+                loader: () => fetch('http://localhost:3000/allevents')
             },
             {
-                path : '/signin',
-                element : <SignIn/>
+                path: 'signin',
+                element: <SignIn />,
+                hydrateFallbackElement: <Loading />
+
             },
             {
-                path : '/signup',
-                element : <Signup/>
+                path: 'signup',
+                element: <Signup />,
+                hydrateFallbackElement: <Loading />,
+
             },
             {
-                path : 'dashboard',
-                element : <PrivateRoute><Dashboard/></PrivateRoute>,
-                children : [
+                path : 'eventdetails/:id',
+                element : <EventDetails/>,
+                loader : ({params})=> fetch(`http://localhost:3000/marathon/${params.id}`)
+            },
+            {
+                path: 'dashboard',
+                element: <PrivateRoute><Dashboard /></PrivateRoute>,
+                hydrateFallbackElement: <Loading />,
+
+                children: [
                     {
-                        index :true,
-                        element : <MyMarathons/>
+                        index: true,
+                        element: <MyMarathons />
                     },
                     {
-                        path : 'dashboard/addMarathon',
-                        element : <AddMarathon/>
+                        path: 'dashboard/addMarathon',
+                        element: <AddMarathon />
                     }
                 ]
             }
@@ -51,4 +66,4 @@ const router = createBrowserRouter([
     }
 ])
 
-export default router ;
+export default router;

@@ -44,7 +44,7 @@ export const Event = ({ event }) => {
                         </div>
 
                         <div>
-                            <Link to={`event/${event.id}`}>
+                            <Link to={`/eventdetails/${event._id}`}>
                                 <button className='btn rounded-4xl  my-2 btn-sm'>View more</button>
                             </Link>
                         </div>
