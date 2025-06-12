@@ -1,10 +1,12 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 
 const EventDetails = () => {
 
     const event = useLoaderData();
     console.log(event);
+
+    const Marathon_Outlet = 'my-10 p-5 md:p-7 border-2 border-gray-200 rounded-xl flex flex-col md:flex-row md:items-center gap-8 font-medium'; 
 
     return (
         <div>
@@ -26,7 +28,8 @@ const EventDetails = () => {
 
                     {/* ..............Recipe Bar.............. */}
 
-                    <div className='my-10 p-5 md:p-7 border-2 border-gray-200 rounded-xl flex flex-col md:flex-row md:items-center gap-8 font-medium'>
+                    <div className={Marathon_Outlet}>
+
                         <div className='bg-gray-200 md:p-6 rounded-xl lg:w-[29.13vw] h-auto'><img className='rounded-xl h-60 w-full' src={event.thumbnail} alt="" /></div>
 
                         <div className='text text-gray-700 dark:text-gray-200'>
@@ -43,7 +46,7 @@ const EventDetails = () => {
                             <p className='font-medium my-2'>Event Date : <span className='text-[#23BE0A] font-bold'>{event.
                                 event_start}</span></p>
                             <p className='font-medium my-2'>Total Registration : <span className='text-[#23BE0A] font-bold'>{event.count}</span></p>
-
+                            <Link to={`/marathonRegistration/${event._id}`} className='btn btn-sm btn-outline rounded-4xl my-2'>Register</Link>
 
 
                         </div>

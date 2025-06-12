@@ -25,7 +25,7 @@ const LeftSide = () => {
 
                 <div><NavLink to={'dashboard/addMarathon'} className='btn btn-ghost w-full'>Add Marathon</NavLink></div>
 
-                <div><NavLink className='btn btn-ghost w-full'>My Apply</NavLink></div>
+                <div><NavLink to={'dashboard/myapply'} className='btn btn-ghost w-full'>My Apply</NavLink></div>
             </div>
         </div>
     );

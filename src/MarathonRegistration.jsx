@@ -1,0 +1,79 @@
+import axios from 'axios';
+import React, { use } from 'react';
+import { useLoaderData } from 'react-router';
+import Swal from 'sweetalert2';
+import { AuthContext } from './Components/Provider/AuthProvider';
+
+const MarathonRegistration = () => {
+
+    const marathon = useLoaderData();
+
+    const {user} = use(AuthContext)
+
+    const handleRegistration = (e) => {
+
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const regiForm = Object.fromEntries(formData.entries());
+        regiForm.marathonId = marathon._id ;
+        regiForm.event_user = user.email ;
+        console.log(regiForm);
+
+        axios.post('http://localhost:3000/registration', regiForm)
+            .then(res => {
+                console.log(res)
+                if (res.data._id) {
+                    Swal.fire({
+                        title: "Good job!",
+                        text: "Successfully Registered",
+                        icon: "success"
+                    });
+                }
+            })
+            .catch(error => console.log(error))
+    }
+
+    return (
+        <div>
+            <div className='w-[85.94vw] mx-auto sora-font flex justify-center'>
+
+                <form onSubmit={handleRegistration} className="fieldset bg-base-200 border-base-300 rounded-box w-lg border p-4 my-12 lg:px-10">
+
+                    <p className='text-xl lg:text-2xl font-bold my-8 text-gray-800 text-center'> Registration</p>
+
+                    <div className='flex flex-col gap-2 my-1'>
+                        <label className="label">Marathon Title</label>
+                        <input type="text" className="input w-full rounded-3xl" name='name' value={marathon.name} placeholder="" />
+                    </div>
+
+                    <div className='flex flex-col gap-2 my-1'>
+                        <label className="label">Start Date</label>
+                        <input type="text" className="input w-full rounded-3xl" name='event_start' placeholder="" value={marathon.event_start} />
+                    </div>
+
+                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-2 w-full '>
+                        <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">First Name</label>
+                            <input type="text" className="input w-full rounded-3xl" name='first_name' placeholder="First Name" />
+                        </div>
+
+                        <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">Last Name</label>
+                            <input type="text" className="input w-full rounded-3xl" name='last_name' placeholder="Last Name" />
+                        </div>
+                    </div>
+
+                    <div className='flex flex-col gap-2 my-1'>
+                        <label className="label">Your Github Profile Link</label>
+                        <input type="text" className="input w-full rounded-3xl" name='git_link' placeholder="Github Profile Link" />
+                    </div>
+
+                    <button className='btn rounded-3xl my-4 btn-outline w-full'>Registration</button>
+                </form>
+            </div>
+        </div>
+    );
+};
+
+export default MarathonRegistration;

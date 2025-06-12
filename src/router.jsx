@@ -9,6 +9,8 @@ import MyMarathons from "./Components/Dashboard/MyMarathons";
 import PrivateRoute, { Loading } from "./Components/Provider/PrivateRoute";
 import AddMarathon from "./Components/Dashboard/AddMarathon";
 import EventDetails from "./EventDetails";
+import MarathonRegistration from "./MarathonRegistration";
+import MyApply from "./Components/Dashboard/MyApply";
 
 
 const router = createBrowserRouter([
@@ -42,6 +44,12 @@ const router = createBrowserRouter([
 
             },
             {
+                path : 'marathonRegistration/:id',
+                element : <MarathonRegistration/>,
+                hydrateFallbackElement : <Loading/>,
+                loader : ({params})=> fetch(`http://localhost:3000/marathon/${params.id}`)
+            },
+            {
                 path : 'eventdetails/:id',
                 element : <EventDetails/>,
                 loader : ({params})=> fetch(`http://localhost:3000/marathon/${params.id}`)
@@ -59,6 +67,11 @@ const router = createBrowserRouter([
                     {
                         path: 'dashboard/addMarathon',
                         element: <AddMarathon />
+                    },
+                    {
+                        path : 'dashboard/myapply',
+                        element : <MyApply/>,
+                    
                     }
                 ]
             }

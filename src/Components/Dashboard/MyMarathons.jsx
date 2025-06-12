@@ -5,6 +5,10 @@ import { AiFillDelete } from "react-icons/ai";
 import { Link } from 'react-router';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import UpdateMarathon from './UpdateMarathon';
+import { RxCross2 } from "react-icons/rx";
+
+
 const MyMarathons = () => {
 
     const { user } = use(AuthContext);
@@ -71,18 +75,18 @@ const Marathon = ({ index, marathon, marathons, setMarathons }) => {
 
                 axios.delete(`http://localhost:3000/marathon/${marathon._id}`)
                     .then(res => {
-                        
-                            const newMarathons = marathons.filter(data => data._id != marathon._id);
-                            setMarathons(newMarathons);
 
-                            Swal.fire({
-                                title: "Deleted!",
-                                text: "Your file has been deleted.",
-                                icon: "success"
-                            });
-                    
+                        const newMarathons = marathons.filter(data => data._id != marathon._id);
+                        setMarathons(newMarathons);
+
+                        Swal.fire({
+                            title: "Deleted!",
+                            text: "Your file has been deleted.",
+                            icon: "success"
+                        });
+
                     })
-                    .catch(error=>console.log(error))
+                    .catch(error => console.log(error))
 
 
             }
@@ -99,11 +103,25 @@ const Marathon = ({ index, marathon, marathons, setMarathons }) => {
                 <td>{marathon?.location}</td>
                 <td>{marathon?.deadline_date}</td>
                 <td className='flex gap-2'>
-                    <button className='btn btn-xs'><MdEdit /></button>
+
+                    <button className='btn btn-xs' onClick={() => document.getElementById(`${marathon._id}`).showModal()}><MdEdit /></button>
 
                     <button onClick={handleDelete} className='btn btn-xs'><AiFillDelete /></button>
                 </td>
             </tr>
+
+            <dialog id={marathon._id} className="modal">
+                <div className="modal-box max-w-2/3">
+                    <div className="modal-action">
+                        <form method="dialog">
+                            {/* if there is a button in form, it will close the modal */}
+                            <button className="btn rounded-full p-3 "><RxCross2 /></button>
+                        </form>
+                    </div>
+                    <UpdateMarathon marathon={marathon}></UpdateMarathon>
+
+                </div>
+            </dialog>
 
 
         </>
