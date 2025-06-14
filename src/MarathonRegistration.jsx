@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
 import { AuthContext } from './Components/Provider/AuthProvider';
@@ -8,16 +8,18 @@ const MarathonRegistration = () => {
 
     const marathon = useLoaderData();
 
-    const {user} = use(AuthContext)
+    const { user } = use(AuthContext)
+    const [count, setCount] = useState(marathon.count)
 
+        console.log(count) ;
     const handleRegistration = (e) => {
-
+        setCount(count +1 ) ;
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const regiForm = Object.fromEntries(formData.entries());
-        regiForm.marathonId = marathon._id ;
-        regiForm.event_user = user.email ;
+        regiForm.marathonId = marathon._id;
+        regiForm.event_user = user.email;
         console.log(regiForm);
 
         axios.post('http://localhost:3000/registration', regiForm)
@@ -32,6 +34,17 @@ const MarathonRegistration = () => {
                 }
             })
             .catch(error => console.log(error))
+
+        
+        console.log(count) ;
+
+        axios.patch(`http://localhost:3000/updateCount/${marathon._id}`, { count: count + 1})
+            .then((res) => {
+                console.log(res)
+            })
+            .catch(error => {
+                console.log('Error in Updating Count Number', error)
+            })
     }
 
     return (

@@ -88,6 +88,7 @@ const Marathon = ({ index, marathon, marathons, setMarathons }) => {
                     })
                     .catch(error => console.log(error))
 
+                
 
             }
         });

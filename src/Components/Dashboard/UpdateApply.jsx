@@ -1,20 +1,28 @@
 import axios from 'axios';
 import React from 'react';
+import Swal from 'sweetalert2';
 
-const UpdateApply = ({marathon}) => {
+const UpdateApply = ({ marathon }) => {
 
-    const UpdateRegistration = (e)=>{
+    const UpdateRegistration = (e) => {
 
-        e.preventDefault() ;
-        const form = e.target ;
-        const formData = new FormData(form) ;
-        const UpdatedForm = Object.fromEntries(formData.entries()) ;
-
-        axios.patch(`http://localhost:3000/updateApply/${marathon._id}`,UpdatedForm)
-        .then(res=>{
-            console.log(res)
-        })
-        .catch(error => console.log(error))
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const UpdatedForm = Object.fromEntries(formData.entries());
+        console.log(UpdatedForm)
+        axios.patch(`http://localhost:3000/updateApply/${marathon._id}`, UpdatedForm)
+            .then(res => {
+                console.log(res)
+                if (res.data.modifiedCount) {
+                    Swal.fire({
+                        title: "Updated!",
+                        text: "Your Apply has been Updated.",
+                        icon: "success"
+                    });
+                }
+            })
+            .catch(error => console.log(error))
     }
 
     return (
@@ -38,7 +46,7 @@ const UpdateApply = ({marathon}) => {
                     <div className='grid grid-cols-1 lg:grid-cols-2 gap-2 w-full '>
                         <div className='flex flex-col gap-2 my-1'>
                             <label className="label">First Name</label>
-                            <input type="text" className="input w-full rounded-3xl" name='first_name'  defaultValue={marathon.first_name} placeholder="First Name" />
+                            <input type="text" className="input w-full rounded-3xl" name='first_name' defaultValue={marathon.first_name} placeholder="First Name" />
                         </div>
 
                         <div className='flex flex-col gap-2 my-1'>

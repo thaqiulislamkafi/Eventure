@@ -84,6 +84,13 @@ const MyMarathon = ({ index, marathon, marathons, setMarathons }) => {
                     })
                     .catch(error => console.log(error))
 
+                    axios.patch(`http://localhost:3000/marathon/${marathon.marathonId}`,{
+                        count : marathon.count - 1
+                    })
+                    .then(res=>{
+                        console.log(res) ;
+                    })
+                    .catch(error => console.log(error))
 
             }
         });
