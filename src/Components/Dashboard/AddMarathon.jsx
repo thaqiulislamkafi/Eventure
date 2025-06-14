@@ -11,6 +11,7 @@ const AddMarathon = () => {
     const [regiStart, setRegiStart] = useState(new Date());
     const [regiEnd, setRegiEnd] = useState(new Date());
     const [eventStart, setEventStart] = useState(new Date());
+   
 
     const { user } = use(AuthContext);
 
@@ -21,7 +22,7 @@ const AddMarathon = () => {
         const formData = new FormData(form);
         const MarathonData = Object.fromEntries(formData.entries());
 
-        MarathonData.count = 0 ;
+        MarathonData.count = 0;
 
         axios.post(`http://localhost:3000/newMarathon`, MarathonData)
             .then(res => {
@@ -68,6 +69,7 @@ const AddMarathon = () => {
                             <option>Art</option>
                             <option>Environment</option>
                             <option>Food</option>
+                            <option>Tech</option>
                         </select>
                     </div>
 

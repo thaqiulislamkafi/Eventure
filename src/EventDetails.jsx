@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 
 const EventDetails = () => {
@@ -6,7 +6,18 @@ const EventDetails = () => {
     const event = useLoaderData();
     console.log(event);
 
-    const Marathon_Outlet = 'my-10 p-5 md:p-7 border-2 border-gray-200 rounded-xl flex flex-col md:flex-row md:items-center gap-8 font-medium'; 
+    const [regiOpen, setRegiOpen] = useState(false)
+    const now = new Date();
+
+    useEffect(()=>{
+
+    const data = ()=>{
+        setRegiOpen(now >= new Date(event.start_date) && now<= new Date(event.deadline_date))
+    }
+    data() ;
+    },[])
+
+    const Marathon_Outlet = 'my-10 p-5 md:p-7 border-2 border-gray-200 rounded-xl flex flex-col md:flex-row md:items-center gap-8 font-medium';
 
     return (
         <div>
@@ -46,7 +57,7 @@ const EventDetails = () => {
                             <p className='font-medium my-2'>Event Date : <span className='text-[#23BE0A] font-bold'>{event.
                                 event_start}</span></p>
                             <p className='font-medium my-2'>Total Registration : <span className='text-[#23BE0A] font-bold'>{event.count}</span></p>
-                            <Link to={`/marathonRegistration/${event._id}`} className='btn btn-sm btn-outline rounded-4xl my-2'>Register</Link>
+                            <button className='btn btn-sm btn-outline rounded-4xl my-2' disabled ={!regiOpen}><Link to={`/marathonRegistration/${event._id}`} className=''>Register</Link></button>
 
 
                         </div>

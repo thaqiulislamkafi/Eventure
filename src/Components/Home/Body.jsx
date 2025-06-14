@@ -29,8 +29,8 @@ export const Event = ({ event }) => {
     return (
         <>
             <div className=''>
-                <div className='border-2 border-gray-200 p-5 flex flex-col gap-6 rounded-xl sora-font'>
-                    <div className='bg-gray-100 md:p-4 rounded-xl w-full h-auto'><img className='rounded-xl h-48' src={event.thumbnail} alt="" /></div>
+                <div className=' shadow-sm p-5 flex flex-col gap-6 rounded-xl sora-font'>
+                    <div className='bg-gray-100 md:p-4 rounded-xl w-full h-auto'><img className='rounded-xl h-48 w-full' src={event.thumbnail} alt="" /></div>
                     <div className='text-start'>
                         <div className='flex gap-3 font-medium'>
                             <p className='text-[#23BE0A] text-xs px-3 py-2 bg-[#22be0a1e] rounded-2xl'># Available </p>
@@ -39,9 +39,10 @@ export const Event = ({ event }) => {
                         <p className='font-bold my-2 text-xl'>{event.name}</p>
                         <p className='text-gray-700 my-1 text-sm'>Location : {event.location}</p>
                         <div className='flex items-center justify-between'>
-                            <p className='text-gray-700 my-1 text-sm font-medium'> Entry Fee : {event.entry_fee}</p>
-                            <p className='text-gray-700 my-1 text-sm font-medium'> Date : {event.date}</p>
+                            <p className='text-gray-700 my-1 text-sm font-medium'> Event Start  : {event.event_start}</p>
+                            {/* <p className='text-gray-700 my-1 text-sm font-medium'> Date : {event.date}</p> */}
                         </div>
+                        <p className='text-gray-700 my-1 text-sm '>Total Registration  : <span className='text-[#23BE0A] font-bold'>{event.count}</span></p>
 
                         <div>
                             <Link to={`/eventdetails/${event._id}`}>
