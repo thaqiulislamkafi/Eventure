@@ -1,15 +1,25 @@
 import React from 'react';
 import LeftSide from './LeftSide';
-import { Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 
 const Dashboard = () => {
     return (
         <div>
-            <div className='sora-font w-[85.94vw] mx-auto grid lg:grid-cols-12 gap-5 '>
-                <aside className='col-span-3 bg-gray-50'>
-                    <LeftSide/>
+            <div className='sora-font w-[85.94vw] mx-auto lg:grid lg:grid-cols-1 lg:grid-cols-12 gap-5 my-8 '>
+                <aside className='col-span-3 bg-gray-50 rounded-2xl h-fit hidden lg:flex'>
+                    <LeftSide />
                 </aside>
-                <aside className='col-span-9 bg-gray-50'>
+
+                <div className="breadcrumbs flex justify-center max-w-full text-sm lg:hidden my-4">
+                    <ul className=''>
+                        <li> <NavLink to={'/dashboard'}>My Marathon</NavLink> </li>
+                        <li> <NavLink to={'dashboard/addMarathon'}>Add Marathon</NavLink> </li>
+                        <li> <NavLink to={'dashboard/myapply'}>My Apply List</NavLink> </li>
+                        
+                    </ul>
+                </div>
+
+                <aside className='col-span-9 bg-gray-50 rounded-2xl overflow-x-auto'>
                     <Outlet></Outlet>
                 </aside>
             </div>

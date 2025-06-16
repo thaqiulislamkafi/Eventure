@@ -10,6 +10,8 @@ const Navbar = () => {
     const { user } = use(AuthContext);
     console.log(user)
 
+    const blackLogo = 'https://i.postimg.cc/rprF9z6y/vecteezy-letter-e-elegant-golden-ratio-modern-monogram-logo-22188510.png' ;
+
     const handleSignOut = () => {
 
         signOut(auth)
@@ -45,9 +47,10 @@ const Navbar = () => {
                             </ul>
                         </div>
                     </div>
-                    <a className="btn btn-ghost text-xl">Eventure</a>
+                    <div><img src={blackLogo} className='w-25 lg:w-9' alt="" /></div>
+                    <a className="text-2xl font-bold">Eventure</a>
                 </div>
-                <div className=" navbar-center hidden lg:flex">
+                <div className="  hidden lg:flex">
                     <ul className="Nav-mid menu menu-horizontal px-1">
                         <li><NavLink to={'/'}>Home</NavLink></li>
                         <li><NavLink to={'/marathons'}>Marathons</NavLink> </li>

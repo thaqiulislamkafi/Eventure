@@ -87,3 +87,9 @@
   name: "light";
   default: true;
 } */
+
+
+
+.dash-board .active{
+  @apply font-semibold bg-gray-100
+}

@@ -11,12 +11,14 @@ import AddMarathon from "./Components/Dashboard/AddMarathon";
 import EventDetails from "./EventDetails";
 import MarathonRegistration from "./MarathonRegistration";
 import MyApply from "./Components/Dashboard/MyApply";
+import Error from "./Components/Error";
 
 
 const router = createBrowserRouter([
     {
         path: '/',
         element: <Home />,
+        errorElement : <Error/>,
         children: [
             {
                 index: true,
@@ -51,7 +53,7 @@ const router = createBrowserRouter([
             },
             {
                 path : 'eventdetails/:id',
-                element : <EventDetails/>,
+                element : <PrivateRoute><EventDetails/></PrivateRoute>,
                 loader : ({params})=> fetch(`http://localhost:3000/marathon/${params.id}`)
             },
             {
@@ -76,6 +78,11 @@ const router = createBrowserRouter([
                 ]
             }
         ]
+
+    },
+    {
+        path : '*',
+        element : <Error/>
     }
 ])
 
