@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
+import Error from './Components/Error';
 
 const EventDetails = () => {
 
     const event = useLoaderData();
     console.log(event);
 
+   
     const [regiOpen, setRegiOpen] = useState(false)
     const now = new Date();
 
@@ -16,6 +18,11 @@ const EventDetails = () => {
     }
     data() ;
     },[])
+
+    if(!event.start_date){
+        return <Error/>
+    }
+
 
     const Marathon_Outlet = 'my-10 p-5 md:p-7 border-2 border-gray-200 rounded-xl flex flex-col md:flex-row md:items-center gap-8 font-medium';
 

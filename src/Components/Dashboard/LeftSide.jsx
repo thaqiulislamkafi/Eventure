@@ -9,10 +9,10 @@ const LeftSide = () => {
 
     const { user } = use(AuthContext)
 
-    const NavButton = 'px-4 py-3 hover:bg-gray-100 poppins flex gap-3';
+    const NavButton = 'px-4 py-3 hover:bg-gray-100  poppins flex gap-3';
 
     return (
-        <div>
+        <div className='w-full'>
 
             <p className='p-3'>DashBoard</p>
 
@@ -25,22 +25,22 @@ const LeftSide = () => {
             </div>
             <div className="divider"></div>
             <p className='text-sm p-3'>Pages</p>
-            <div className='dash-board'>
-                <NavLink className={NavButton} to={'/dashboard'}>
+            <div className='dash-board w-full'>
+                <NavLink className={NavButton} to={'myMarathons'}>
 
                     <div><MdOutlineEventRepeat size={20} /></div>
                     <p >My Marathons</p>                
                     
                 </NavLink>
 
-                <NavLink className={NavButton} to={'dashboard/addMarathon'}>
+                <NavLink className={NavButton} to={'addMarathon'}>
 
                     <div><MdAddToPhotos size={20} /></div>
                     <p >Add Marathon</p>                
                     
                 </NavLink>
 
-                <NavLink className={NavButton} to={'dashboard/myapply'}>
+                <NavLink className={NavButton} to={'myapply'}>
 
                     <div><MdEventAvailable size={20} /></div>
                     <p >My Apply</p>                    

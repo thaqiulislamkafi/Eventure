@@ -18,7 +18,7 @@ const router = createBrowserRouter([
     {
         path: '/',
         element: <Home />,
-        errorElement : <Error/>,
+        errorElement: <Error />,
         children: [
             {
                 index: true,
@@ -46,43 +46,48 @@ const router = createBrowserRouter([
 
             },
             {
-                path : 'marathonRegistration/:id',
-                element : <PrivateRoute><MarathonRegistration/></PrivateRoute> ,
-                hydrateFallbackElement : <Loading/>,
-                loader : ({params})=> fetch(`http://localhost:3000/marathon/${params.id}`)
+                path: 'marathonRegistration/:id',
+                element: <PrivateRoute><MarathonRegistration /></PrivateRoute>,
+                hydrateFallbackElement: <Loading />,
+                loader: ({ params }) => fetch(`http://localhost:3000/marathon/${params.id}`),
+                errorElement : <Error/>
             },
             {
-                path : 'eventdetails/:id',
-                element : <PrivateRoute><EventDetails/></PrivateRoute>,
-                loader : ({params})=> fetch(`http://localhost:3000/marathon/${params.id}`)
+                path: 'eventdetails/:id',
+                element: <PrivateRoute><EventDetails /></PrivateRoute>,
+                loader: ({ params }) => fetch(`http://localhost:3000/marathon/${params.id}`),
+                errorElement: <Error />
             },
             {
                 path: 'dashboard',
                 element: <PrivateRoute><Dashboard /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
-
+        
                 children: [
                     {
-                        index: true,
+                        // index: true,
+                        path : 'myMarathons',
                         element: <MyMarathons />
                     },
                     {
-                        path: 'dashboard/addMarathon',
+                        path: 'addMarathon',
                         element: <AddMarathon />
                     },
                     {
-                        path : 'dashboard/myapply',
-                        element : <MyApply/>,
-                    
+                        path: 'myapply',
+                        element: <MyApply />,
+        
                     }
                 ]
-            }
+            },
+
         ]
 
     },
+    
     {
-        path : '*',
-        element : <Error/>
+        path: '*',
+        element: <Error />
     }
 ])
 
