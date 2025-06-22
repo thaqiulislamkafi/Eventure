@@ -3,6 +3,7 @@ import React, { createContext, useEffect, useState } from 'react';
 import { auth } from '../Firebase/authentication';
 
 export const AuthContext = createContext();
+import axios from 'axios';
 
 const AuthProvider = ({ children }) => {
 
@@ -15,6 +16,12 @@ const AuthProvider = ({ children }) => {
             setUser(user) ;
             setLoading(false);
             console.log("barbar print");
+
+            if(user?.email){
+                axios.post('http://localhost:3000/jwt', {email : user.email},{withCredentials : true})
+                .then(res=> console.log(res.data))
+                .catch(error => console.log(error))
+            }
         })
 
         return unSubcribe ;

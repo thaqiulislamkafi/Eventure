@@ -12,9 +12,9 @@ const Dashboard = () => {
 
                 <div className="breadcrumbs flex justify-center max-w-full text-sm lg:hidden my-4">
                     <ul className=''>
-                        <li> <NavLink to={'/dashboard'}>My Marathon</NavLink> </li>
-                        <li> <NavLink to={'dashboard/addMarathon'}>Add Marathon</NavLink> </li>
-                        <li> <NavLink to={'dashboard/myapply'}>My Apply List</NavLink> </li>
+                        <li> <NavLink to={'myMarathons'}>My Marathon</NavLink> </li>
+                        <li> <NavLink to={'addMarathon'}>Add Marathon</NavLink> </li>
+                        <li> <NavLink to={'myapply'}>My Apply List</NavLink> </li>
                         
                     </ul>
                 </div>

@@ -17,7 +17,9 @@ const MyMarathons = () => {
 
     useEffect(() => {
 
-        fetch(`http://localhost:3000/postedEvents?email=${user?.email}`)
+        fetch(`http://localhost:3000/postedEvents?email=${user?.email}`,{
+            credentials : 'include'
+        })
             .then(res => res.json())
             .then(data => setMarathons(data))
 

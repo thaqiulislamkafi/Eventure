@@ -11,18 +11,25 @@ const MyApply = () => {
 
     const { user } = use(AuthContext);
     const [marathons, setMarathons] = useState(null);
+    const [search,setSearch] = useState(null) ;
 
     useEffect(() => {
-        fetch(`http://localhost:3000/myapply?email=${user?.email}`)
+        fetch(`http://localhost:3000/myapply?email=${user?.email}&search=${search}`, {
+            credentials: 'include'
+        })
             .then(res => res.json())
             .then(data => setMarathons(data))
-    }, [])
+    }, [search])
 
+    // console.log(search)
     return (
         <div>
             <div className='my-10'>
                 <p className='text-center text-2xl font-bold my-3'>My Apply</p>
 
+               <div className='text-center my-5'>
+               <input type="text" placeholder="Search By Title" className="input " onChange={(e)=>setSearch(e.target.value)}/>
+               </div>
                 <div className="overflow-x-auto">
                     <table className="table">
                         {/* head */}
@@ -56,7 +63,7 @@ export default MyApply;
 const MyMarathon = ({ index, marathon, marathons, setMarathons }) => {
 
 
-    const handleDelete = ()=>{
+    const handleDelete = () => {
 
         Swal.fire({
             title: "Are you sure?",
@@ -84,11 +91,11 @@ const MyMarathon = ({ index, marathon, marathons, setMarathons }) => {
                     })
                     .catch(error => console.log(error))
 
-                    axios.patch(`http://localhost:3000/marathon/${marathon.marathonId}`,{
-                        count : marathon.count - 1
-                    })
-                    .then(res=>{
-                        console.log(res) ;
+                axios.patch(`http://localhost:3000/marathon/${marathon.marathonId}`, {
+                    count: marathon.count - 1
+                })
+                    .then(res => {
+                        console.log(res);
                     })
                     .catch(error => console.log(error))
 

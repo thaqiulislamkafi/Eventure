@@ -17,6 +17,8 @@ const Signup = () => {
     const googleProvider = new GoogleAuthProvider();
     const githubProvider = new GithubAuthProvider();
 
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z]).{6,}$/;
+
     const { user, setUser } = use(AuthContext);
 
     const handleSignupWithEmail = (e) => {
@@ -27,6 +29,16 @@ const Signup = () => {
         const password = e.target.password.value;
         const photoURL = e.target.photoURL.value;
         const name = e.target.name.value;
+
+        if (passwordRegex.test(password) === false) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Password must contain at least 6 characters,one Capital and One small letter!",
+                footer: '<a href="#">Why do I have this issue?</a>'
+              });
+            return;
+        }
 
         createUserWithEmailAndPassword(auth, email, password)
             .then(res => {
