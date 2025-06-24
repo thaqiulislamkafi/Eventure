@@ -1,10 +1,16 @@
 import React from 'react';
 import LeftSide from './LeftSide';
 import { NavLink, Outlet } from 'react-router';
+import { Helmet } from 'react-helmet-async';
 
 const Dashboard = () => {
     return (
         <div>
+
+            <Helmet>
+                <title>Dashboard</title>
+            </Helmet>
+            
             <div className='sora-font w-[85.94vw] mx-auto lg:grid lg:grid-cols-1 lg:grid-cols-12 gap-5 my-8 '>
                 <aside className='col-span-3 bg-gray-50 rounded-2xl h-fit  hidden lg:flex'>
                     <LeftSide />

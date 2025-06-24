@@ -4,6 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet-async';
 const AddMarathon = () => {
 
     // const [date, setDate] = useState(new Date()) ;
@@ -11,7 +12,7 @@ const AddMarathon = () => {
     const [regiStart, setRegiStart] = useState(new Date());
     const [regiEnd, setRegiEnd] = useState(new Date());
     const [eventStart, setEventStart] = useState(new Date());
-   
+
 
     const { user } = use(AuthContext);
 
@@ -41,6 +42,11 @@ const AddMarathon = () => {
 
 
         <div>
+
+            <Helmet>
+                <title>Dashboard | Add Marathon</title>
+            </Helmet>
+
             <div className='my-10 lg:mx-10'>
                 <p className='text-center font-bold text-2xl'>Add Marathon</p>
 

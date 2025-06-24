@@ -6,12 +6,13 @@ import { RxCross2 } from "react-icons/rx";
 import Swal from 'sweetalert2';
 import axios from 'axios';
 import UpdateApply from './UpdateApply';
+import { Helmet } from 'react-helmet-async';
 
 const MyApply = () => {
 
     const { user } = use(AuthContext);
     const [marathons, setMarathons] = useState(null);
-    const [search,setSearch] = useState(null) ;
+    const [search, setSearch] = useState(null);
 
     useEffect(() => {
         fetch(`http://localhost:3000/myapply?email=${user?.email}&search=${search}`, {
@@ -24,12 +25,17 @@ const MyApply = () => {
     // console.log(search)
     return (
         <div>
+
+            <Helmet>
+                <title>Dashboard | My Apply</title>
+            </Helmet>
+
             <div className='my-10'>
                 <p className='text-center text-2xl font-bold my-3'>My Apply</p>
 
-               <div className='text-center my-5'>
-               <input type="text" placeholder="Search By Title" className="input " onChange={(e)=>setSearch(e.target.value)}/>
-               </div>
+                <div className='text-center my-5'>
+                    <input type="text" placeholder="Search By Title" className="input " onChange={(e) => setSearch(e.target.value)} />
+                </div>
                 <div className="overflow-x-auto">
                     <table className="table">
                         {/* head */}

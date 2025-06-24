@@ -3,6 +3,7 @@ import React, { use, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
 import { AuthContext } from './Components/Provider/AuthProvider';
+import { Helmet } from 'react-helmet-async';
 
 const MarathonRegistration = () => {
 
@@ -49,6 +50,11 @@ const MarathonRegistration = () => {
 
     return (
         <div>
+
+            <Helmet>
+                <title>Marathon Registration</title>
+            </Helmet>
+            
             <div className='w-[85.94vw] mx-auto sora-font flex justify-center'>
 
                 <form onSubmit={handleRegistration} className="fieldset bg-base-200 border-base-300 rounded-box w-lg border p-4 my-12 lg:px-10">

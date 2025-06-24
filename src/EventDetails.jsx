@@ -3,6 +3,7 @@ import { Link, useLoaderData } from 'react-router';
 import Error from './Components/Error';
 import { CountdownCircleTimer } from 'react-countdown-circle-timer'
 import CountDown from './Components/Dashboard/MainSide';
+import { Helmet } from 'react-helmet-async';
 
 const EventDetails = () => {
 
@@ -38,9 +39,9 @@ const EventDetails = () => {
             <div>
 
 
-                {/* <Helmet>
-                    <title>Event Details | {id}</title>
-                </Helmet> */}
+                <Helmet>
+                    <title>Event Details </title>
+                </Helmet>
 
                 <div className='w-[85.94vw] mx-auto sora-font my-12'>
 

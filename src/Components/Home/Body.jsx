@@ -2,6 +2,7 @@ import React from 'react';
 import Banner from './Banner';
 import { Link, useLoaderData } from 'react-router';
 import UpcomingEvent from './UpcomingEvent';
+import { Helmet } from 'react-helmet-async';
 
 const Body = () => {
 
@@ -9,6 +10,10 @@ const Body = () => {
 
     return (
         <div>
+          <Helmet>
+            <title>Home</title>
+          </Helmet>
+          
             <Banner />
             <div className='w-[85.94vw] mx-auto my-30'>
                 <p className='text-4xl text-center poppins font-bold my-10'>Events</p>

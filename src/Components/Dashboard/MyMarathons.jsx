@@ -7,6 +7,7 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import UpdateMarathon from './UpdateMarathon';
 import { RxCross2 } from "react-icons/rx";
+import { Helmet } from 'react-helmet-async';
 
 
 const MyMarathons = () => {
@@ -17,8 +18,8 @@ const MyMarathons = () => {
 
     useEffect(() => {
 
-        fetch(`http://localhost:3000/postedEvents?email=${user?.email}`,{
-            credentials : 'include'
+        fetch(`http://localhost:3000/postedEvents?email=${user?.email}`, {
+            credentials: 'include'
         })
             .then(res => res.json())
             .then(data => setMarathons(data))
@@ -27,6 +28,10 @@ const MyMarathons = () => {
 
     return (
         <div>
+            <Helmet>
+                <title>Dashboard | My Marathons</title>
+            </Helmet>
+
             <div className='my-10'>
                 <p className='text-center text-2xl font-bold my-3'>My Marathons</p>
 
@@ -90,7 +95,7 @@ const Marathon = ({ index, marathon, marathons, setMarathons }) => {
                     })
                     .catch(error => console.log(error))
 
-                
+
 
             }
         });
