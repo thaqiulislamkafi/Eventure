@@ -28,7 +28,7 @@ const router = createBrowserRouter([
             },
             {
                 path: 'marathons',
-                element: <Marathons />,
+                element: <PrivateRoute><Marathons /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
 
                 loader: () => fetch('http://localhost:3000/allevents')
