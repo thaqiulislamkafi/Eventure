@@ -1,6 +1,7 @@
 import React from 'react';
 import Banner from './Banner';
 import { Link, useLoaderData } from 'react-router';
+import UpcomingEvent from './UpcomingEvent';
 
 const Body = () => {
 
@@ -18,7 +19,7 @@ const Body = () => {
                     }
                 </div>
             </div>
-
+            <UpcomingEvent/>
             <EventFAQSection/>
             <NewsletterSubscribe/>
         </div>
@@ -29,6 +30,7 @@ export default Body;
 
 export const Event = ({ event }) => {
 
+  // console.log(event) ;
     return (
         <>
             <div className=''>
@@ -41,11 +43,11 @@ export const Event = ({ event }) => {
                         </div>
                         <p className='font-bold my-2 text-xl'>{event.name}</p>
                         <p className='text-gray-700 my-1 text-sm'>Location : {event.location}</p>
-                        <div className='flex items-center justify-between'>
-                            <p className='text-gray-700 my-1 text-sm font-medium'> Event Start  : {event.event_start}</p>
+                        <div className='flex  items-center justify-between'>
+                            <p className='text-gray-700 my-1 text-sm font-medium'> Registration Start  : {event.start_date}</p>
                             {/* <p className='text-gray-700 my-1 text-sm font-medium'> Date : {event.date}</p> */}
                         </div>
-                        <p className='text-gray-700 my-1 text-sm '>Total Registration  : <span className='text-[#23BE0A] font-bold'>{event.count}</span></p>
+                        <p className='text-gray-700 my-1 text-sm '> Registration End : <span className='text-[#23BE0A] font-bold'>{event.deadline_date}</span></p>
 
                         <div>
                             <Link to={`/eventdetails/${event._id}`}>
