@@ -3,8 +3,9 @@ import { AuthContext } from '../Provider/AuthProvider';
 import DatePicker from 'react-datepicker';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { euroToIso } from './AddMarathon';
 
-const UpdateMarathon = ({ marathon }) => {
+const UpdateMarathon = ({ marathon,setMarathon }) => {
 
     const { user } = use(AuthContext);
 
@@ -23,7 +24,13 @@ const UpdateMarathon = ({ marathon }) => {
 
         UpdatedMarathon.count = marathon.count;
 
-        axios.put(`http://localhost:3000/updatedMarathon/${marathon._id}`, UpdatedMarathon)
+        UpdatedMarathon.event_start = euroToIso(UpdatedMarathon.event_start);
+        UpdatedMarathon.event_created = euroToIso(UpdatedMarathon.event_created)
+        UpdatedMarathon.start_date = euroToIso(UpdatedMarathon.start_date)
+        UpdatedMarathon.deadline_date = euroToIso(UpdatedMarathon.deadline_date)
+
+        setMarathon(UpdatedMarathon) ;
+        axios.put(`https://assignment-11-server-site-silk-one.vercel.app/updatedMarathon/${marathon._id}`, UpdatedMarathon)
             .then(res => {
                 if (res.data.modifiedCount) {
                     Swal.fire({

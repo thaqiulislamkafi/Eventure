@@ -5,6 +5,12 @@ import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { Helmet } from 'react-helmet-async';
+
+export const euroToIso = (euroDate)=>{
+    const [month,day,year] = euroDate.split('/') ;
+    return `${year}-${month}-${day}`
+}
+
 const AddMarathon = () => {
 
     // const [date, setDate] = useState(new Date()) ;
@@ -25,7 +31,12 @@ const AddMarathon = () => {
 
         MarathonData.count = 0;
 
-        axios.post(`http://localhost:3000/newMarathon`, MarathonData)
+        MarathonData.event_start = euroToIso(MarathonData.event_start);
+        MarathonData.event_created = euroToIso(MarathonData.event_created)
+        MarathonData.start_date = euroToIso(MarathonData.start_date)
+        MarathonData.deadline_date = euroToIso(MarathonData.deadline_date)
+
+        axios.post(`https://assignment-11-server-site-silk-one.vercel.app/newMarathon`, MarathonData)
             .then(res => {
                 if (res.data.insertedId) {
                     Swal.fire({

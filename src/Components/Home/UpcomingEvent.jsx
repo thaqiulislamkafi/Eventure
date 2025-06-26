@@ -6,7 +6,7 @@ const UpcomingEvent = () => {
     const [eventDatas, setEventDatas] = useState(null);
 
     useEffect(() => {
-        fetch('http://localhost:3000/upcomingEvents')
+        fetch('https://assignment-11-server-site-silk-one.vercel.app/upcomingEvents')
             .then(res => res.json())
             .then(data => setEventDatas(data))
     }, [])

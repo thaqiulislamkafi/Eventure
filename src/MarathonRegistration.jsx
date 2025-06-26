@@ -23,7 +23,7 @@ const MarathonRegistration = () => {
         regiForm.event_user = user.email;
         console.log(regiForm);
 
-        axios.post('http://localhost:3000/registration', regiForm)
+        axios.post('https://assignment-11-server-site-silk-one.vercel.app/registration', regiForm)
             .then(res => {
                 console.log(res)
                 if (res.data._id) {
@@ -39,7 +39,7 @@ const MarathonRegistration = () => {
         
         console.log(count) ;
 
-        axios.patch(`http://localhost:3000/updateCount/${marathon._id}`, { count: count + 1})
+        axios.patch(`https://assignment-11-server-site-silk-one.vercel.app/updateCount/${marathon._id}`, { count: count + 1})
             .then((res) => {
                 console.log(res)
             })

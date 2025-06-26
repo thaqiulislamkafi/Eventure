@@ -18,8 +18,10 @@ const MyMarathons = () => {
 
     useEffect(() => {
 
-        fetch(`http://localhost:3000/postedEvents?email=${user?.email}`, {
-            credentials: 'include'
+        fetch(`https://assignment-11-server-site-silk-one.vercel.app/postedEvents?email=${user?.email}`, {
+            headers: {
+                authorization: `Bearer ${user?.accessToken}`
+            }
         })
             .then(res => res.json())
             .then(data => setMarathons(data))
@@ -51,7 +53,7 @@ const MyMarathons = () => {
                             {/* row 1 */}
 
                             {
-                                marathons?.map((marathon, index) => <Marathon index={index} marathon={marathon} marathons={marathons} setMarathons={setMarathons} ></Marathon>)
+                                marathons?.map((marathon, index) => <Marathon index={index} ShowMarathon={marathon} marathons={marathons} setMarathons={setMarathons} ></Marathon>)
                             }
 
 
@@ -65,7 +67,9 @@ const MyMarathons = () => {
 
 export default MyMarathons;
 
-const Marathon = ({ index, marathon, marathons, setMarathons }) => {
+const Marathon = ({ index, ShowMarathon, marathons, setMarathons }) => {
+
+    const [marathon, setMarathon] = useState(ShowMarathon);
 
     const handleDelete = () => {
 
@@ -80,7 +84,7 @@ const Marathon = ({ index, marathon, marathons, setMarathons }) => {
         }).then((result) => {
             if (result.isConfirmed) {
 
-                axios.delete(`http://localhost:3000/marathon/${marathon._id}`)
+                axios.delete(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${marathon._id}`)
                     .then(res => {
 
                         const newMarathons = marathons.filter(data => data._id != marathon._id);
@@ -126,7 +130,7 @@ const Marathon = ({ index, marathon, marathons, setMarathons }) => {
                             <button className="btn rounded-full p-3 "><RxCross2 /></button>
                         </form>
                     </div>
-                    <UpdateMarathon marathon={marathon}></UpdateMarathon>
+                    <UpdateMarathon marathon={marathon} setMarathon={setMarathon}></UpdateMarathon>
 
                 </div>
             </dialog>

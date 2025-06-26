@@ -24,14 +24,14 @@ const router = createBrowserRouter([
                 index: true,
                 element: <Body />,
                 hydrateFallbackElement: <Loading />,
-                loader: () => fetch('http://localhost:3000/events')
+                loader: () => fetch('https://assignment-11-server-site-silk-one.vercel.app/events')
             },
             {
                 path: 'marathons',
                 element: <PrivateRoute><Marathons /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
 
-                loader: () => fetch('http://localhost:3000/allevents')
+                loader: () => fetch('https://assignment-11-server-site-silk-one.vercel.app/allevents')
             },
             {
                 path: 'signin',
@@ -49,13 +49,13 @@ const router = createBrowserRouter([
                 path: 'marathonRegistration/:id',
                 element: <PrivateRoute><MarathonRegistration /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
-                loader: ({ params }) => fetch(`http://localhost:3000/marathon/${params.id}`),
+                loader: ({ params }) => fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${params.id}`),
                 errorElement : <Error/>
             },
             {
                 path: 'eventdetails/:id',
                 element: <PrivateRoute><EventDetails /></PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:3000/marathon/${params.id}`),
+                loader: ({ params }) => fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${params.id}`),
                 errorElement: <Error />
             },
             {

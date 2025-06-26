@@ -11,7 +11,9 @@ const UpdateApply = ({ marathon }) => {
         const formData = new FormData(form);
         const UpdatedForm = Object.fromEntries(formData.entries());
         console.log(UpdatedForm)
-        axios.patch(`http://localhost:3000/updateApply/${marathon._id}`, UpdatedForm)
+
+        
+        axios.patch(`https://assignment-11-server-site-silk-one.vercel.app/updateApply/${marathon._id}`, UpdatedForm)
             .then(res => {
                 console.log(res)
                 if (res.data.modifiedCount) {

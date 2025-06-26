@@ -18,7 +18,7 @@ const AuthProvider = ({ children }) => {
             console.log("barbar print");
 
             if(user?.email){
-                axios.post('http://localhost:3000/jwt', {email : user.email},{withCredentials : true})
+                axios.post('https://assignment-11-server-site-silk-one.vercel.app/jwt', {email : user.email},{withCredentials : true})
                 .then(res=> console.log(res.data))
                 .catch(error => console.log(error))
             }

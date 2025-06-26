@@ -13,7 +13,7 @@ const Body = () => {
           <Helmet>
             <title>Home</title>
           </Helmet>
-          
+
             <Banner />
             <div className='w-[85.94vw] mx-auto my-30'>
                 <p className='text-4xl text-center poppins font-bold my-10'>Events</p>

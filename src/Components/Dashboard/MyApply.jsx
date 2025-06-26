@@ -15,8 +15,10 @@ const MyApply = () => {
     const [search, setSearch] = useState(null);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/myapply?email=${user?.email}&search=${search}`, {
-            credentials: 'include'
+        fetch(`https://assignment-11-server-site-silk-one.vercel.app/myapply?email=${user?.email}&search=${search}`, {
+            headers : {
+                authorization : `Bearer ${user?.accessToken}`
+            }
         })
             .then(res => res.json())
             .then(data => setMarathons(data))
@@ -82,7 +84,7 @@ const MyMarathon = ({ index, marathon, marathons, setMarathons }) => {
         }).then((result) => {
             if (result.isConfirmed) {
 
-                axios.delete(`http://localhost:3000/myapply/${marathon._id}`)
+                axios.delete(`https://assignment-11-server-site-silk-one.vercel.app/myapply/${marathon._id}`)
                     .then(res => {
 
                         const newMarathons = marathons.filter(data => data._id != marathon._id);
@@ -97,7 +99,7 @@ const MyMarathon = ({ index, marathon, marathons, setMarathons }) => {
                     })
                     .catch(error => console.log(error))
 
-                axios.patch(`http://localhost:3000/marathon/${marathon.marathonId}`, {
+                axios.patch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${marathon.marathonId}`, {
                     count: marathon.count - 1
                 })
                     .then(res => {
