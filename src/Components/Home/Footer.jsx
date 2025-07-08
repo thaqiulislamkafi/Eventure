@@ -17,7 +17,7 @@ const Footer = () => {
                     <div><img className='w-12 h-auto' src={whiteLogo} alt="" /></div>
                     <span className='font-bold text-3xl'>Eventure</span>
                 </div>
-                <p className='lg:text-center lg:max-w-2xl text-gray-200 my-3'>Eventure is a dynamic event management platform that showcases ongoing and past events happening around your town. 
+                <p className='md:text-center md:max-w-2xl text-gray-200 my-3'>Eventure is a dynamic event management platform that showcases ongoing and past events happening around your town. 
                 </p>
                 <div className='pageButtton my-2 text-start md:text-center lg:justify-center sora-font text-white text-sm'>
 

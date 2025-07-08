@@ -53,7 +53,7 @@ export const Event = ({ event }) => {
                             {/* <p className='text-gray-700 my-1 text-sm font-medium'> Date : {event.date}</p> */}
                         </div>
                         <p className='text-gray-700 my-1 text-sm '> Registration End : <span className='text-[#23BE0A] font-bold'>{event.deadline_date}</span></p>
-                        <p className='text-gray-700 my-1 text-sm '> Event Created : <span className='text-[#23BE0A] font-bold'>{event.event_created}</span></p>
+                      
 
                         <div>
                             <Link to={`/eventdetails/${event._id}`}>
@@ -74,7 +74,7 @@ const EventFAQSection = () => {
           Frequently Asked Questions
         </p>
         <div className="asked bg-base-200 rounded-2xl lg:px-14 lg:py-20">
-          <div className="asked-container flex gap-6 flex-col p-3 lg:p-0 lg:flex-row lg:justify-between">
+          <div className="asked-container flex gap-6 flex-col p-3 lg:p-0 lg:flex-row lg:justify-between ">
             <div className="asked-title p-5 lg:ml-6">
               <img
                 className="w-[250px] mx-auto lg:w-[350px]"
@@ -82,7 +82,7 @@ const EventFAQSection = () => {
                 alt="Event tracking illustration"
               />
             </div>
-            <div className="asked-accordion space-y-2 lg:space-y-5 max-w-[600px]">
+            <div className="asked-accordion space-y-2 lg:space-y-5 lg:max-w-[600px] ">
               {/* FAQ Item 1 */}
               <div className="collapse collapse-arrow bg-base-100 border-2 border-gray-100">
                 <input type="radio" name="my-accordion-2" defaultChecked />

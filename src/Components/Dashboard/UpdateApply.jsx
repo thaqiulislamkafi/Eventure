@@ -31,7 +31,7 @@ const UpdateApply = ({ marathon }) => {
         <div>
             <div className='sora-font'>
 
-                <form onSubmit={UpdateRegistration} className="fieldset  border-base-300 rounded-box w-lg border p-4 my-12 lg:px-10">
+                <form onSubmit={UpdateRegistration} className="fieldset  border-base-300 rounded-box lg:w-lg border p-4 my-12 lg:px-10">
 
                     <p className='text-xl lg:text-2xl font-bold my-8 text-gray-800 text-center'>Update Registration</p>
 

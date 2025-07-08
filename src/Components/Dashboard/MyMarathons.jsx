@@ -28,15 +28,15 @@ const MyMarathons = () => {
         })
             .then(res => res.json())
             .then(data => {
-                setMarathons(data) ;
-                setLoading(false) ;
+                setMarathons(data);
+                setLoading(false);
             })
 
 
     }, [])
 
-    if(loading)
-        return <Loading/>
+    if (loading)
+        return <Loading />
 
 
 
@@ -48,7 +48,7 @@ const MyMarathons = () => {
 
             <div className='my-10'>
                 <p className='text-center text-2xl font-bold my-3'>My Marathons</p>
-
+               
 
                 <div className="overflow-x-auto">
                     <table className="table">
@@ -62,6 +62,8 @@ const MyMarathons = () => {
                                 <th>Edit/View</th>
                             </tr>
                         </thead>
+
+                        
                         <tbody>
                             {/* row 1 */}
 
@@ -70,8 +72,15 @@ const MyMarathons = () => {
                             }
 
 
+
                         </tbody>
                     </table>
+
+                    {
+                    (marathons?.length === 0) && <p className='text-center text-xl my-10 text-gray-800 font-semibold'>
+                        No Marathons Created By You
+                    </p>
+                }
                 </div>
             </div>
         </div>
@@ -136,7 +145,7 @@ const Marathon = ({ index, ShowMarathon, marathons, setMarathons }) => {
             </tr>
 
             <dialog id={marathon._id} className="modal">
-                <div className="modal-box max-w-2/3">
+                <div className="modal-box lg:max-w-2/3">
                     <div className="modal-action">
                         <form method="dialog">
                             {/* if there is a button in form, it will close the modal */}

@@ -29,7 +29,7 @@ An intuitive admin panel that helps manage events, users, and roles with protect
 
 **Frontend**: React + Firebase  
 **Backend**: Node.js + Express + MongoDB  
-**Hosting**: Netlify (Frontend) & [your backend hosting]  
+**Hosting**: Netlify (Frontend) & Vercel (Backend)  
 **Authentication**: Firebase Auth + JWT
 
 ---

@@ -74,6 +74,7 @@ const UpdateMarathon = ({ marathon,setMarathon }) => {
                             <option>Art</option>
                             <option>Environment</option>
                             <option>Food</option>
+                            <option>Tech</option>
                         </select>
                     </div>
 

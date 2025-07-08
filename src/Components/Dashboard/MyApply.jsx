@@ -69,6 +69,12 @@ const MyApply = () => {
 
                         </tbody>
                     </table>
+
+                    {
+                    (marathons?.length === 0) && <p className='text-center text-xl my-10 text-gray-800 font-semibold'>
+                        No Marathons Applied By You
+                    </p>
+                }
                 </div>
             </div>
         </div>
@@ -136,7 +142,7 @@ const MyMarathon = ({ index, marathon, marathons, setMarathons }) => {
                 </td>
             </tr>
             <dialog id={marathon._id} className="modal">
-                <div className="modal-box max-w-3/7">
+                <div className="modal-box lg:max-w-3/7">
                     <div className="modal-action">
                         <form method="dialog">
                             {/* if there is a button in form, it will close the modal */}
