@@ -15,11 +15,10 @@ const MyApply = () => {
     const [marathons, setMarathons] = useState(null);
     const [search, setSearch] = useState(null);
 
-    const [loading, setLoading] = useState(false);
+    
 
     useEffect(() => {
-        setLoading(true)
-
+       
         fetch(`https://assignment-11-server-site-silk-one.vercel.app/myapply?email=${user?.email}&search=${search}`, {
             headers: {
                 authorization: `Bearer ${user?.accessToken}`
@@ -28,14 +27,13 @@ const MyApply = () => {
             .then(res => res.json())
             .then(data => {
                 setMarathons(data) ;
-                setLoading(false)
+                
             })
     }, [search])
 
     // console.log(search)
 
-    if(loading)
-            return <Loading/>
+   
     return (
         <div>
 

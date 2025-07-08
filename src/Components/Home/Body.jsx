@@ -53,6 +53,7 @@ export const Event = ({ event }) => {
                             {/* <p className='text-gray-700 my-1 text-sm font-medium'> Date : {event.date}</p> */}
                         </div>
                         <p className='text-gray-700 my-1 text-sm '> Registration End : <span className='text-[#23BE0A] font-bold'>{event.deadline_date}</span></p>
+                        <p className='text-gray-700 my-1 text-sm '> Event Created : <span className='text-[#23BE0A] font-bold'>{event.event_created}</span></p>
 
                         <div>
                             <Link to={`/eventdetails/${event._id}`}>

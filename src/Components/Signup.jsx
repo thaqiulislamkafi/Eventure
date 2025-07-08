@@ -7,12 +7,15 @@ import { createUserWithEmailAndPassword, GithubAuthProvider, GoogleAuthProvider,
 import { auth } from './Firebase/authentication';
 import Swal from 'sweetalert2';
 import { RxCross1 } from "react-icons/rx";
-import { Link, Navigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from './Provider/AuthProvider';
 
 const Signup = () => {
 
     const photoURL = "https://i.postimg.cc/rprF9z6y/vecteezy-letter-e-elegant-golden-ratio-modern-monogram-logo-22188510.png";
+
+    const navigate = useNavigate() ;
+    const location = useLocation() ;
 
     const googleProvider = new GoogleAuthProvider();
     const githubProvider = new GithubAuthProvider();
@@ -53,6 +56,9 @@ const Signup = () => {
                             text: "Successfully User Created",
                             icon: "success"
                         });
+
+                navigate(`${location.state ? location.state : "/"}`);
+
                     })
                     .catch(error => console.log(error))
 
@@ -72,6 +78,9 @@ const Signup = () => {
                     text: "Successfully Signed In",
                     icon: "success"
                 });
+                navigate(`${location.state ? location.state : "/"}`);
+
+                
             })
             .catch(error => console.log(error))
     }
@@ -86,6 +95,8 @@ const Signup = () => {
                     text: "Successfully Signed In",
                     icon: "success"
                 });
+                navigate(`${location.state ? location.state : "/"}`);
+
             })
             .catch(error => console.log(error))
     }

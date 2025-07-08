@@ -6,7 +6,7 @@ import { GithubAuthProvider, GoogleAuthProvider, signInWithEmailAndPassword, sig
 import { auth } from './Firebase/authentication';
 import Swal from 'sweetalert2';
 import { RxCross1 } from "react-icons/rx";
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 const SignIn = () => {
 
@@ -14,7 +14,10 @@ const SignIn = () => {
 
     const googleProvider = new GoogleAuthProvider();
     const githubProvider = new GithubAuthProvider();
-    // const navigate = useNavigate()
+    const navigate = useNavigate() ;
+    const location = useLocation() ;
+
+    console.log(location)
 
     const handleSigninWithEmail = (e) => {
 
@@ -24,13 +27,15 @@ const SignIn = () => {
         const password = e.target.password.value;
 
         signInWithEmailAndPassword(auth, email, password)
-            .then(res => {
-                console.log(res.user)
+            .then(() => {
+                
                 Swal.fire({
                     title: "Good job!",
                     text: "Successfully Signed In",
                     icon: "success"
                 });
+
+                navigate(`${location.state ? location.state : "/"}`);
             })
             .catch(error =>console.log(error))
     }
@@ -48,6 +53,8 @@ const SignIn = () => {
                     text: "Successfully Signed In",
                     icon: "success"
                 });
+
+                navigate(`${location.state ? location.state : "/"}`);
             })
             .catch(error => console.log(error))
     }
@@ -62,6 +69,8 @@ const SignIn = () => {
                     text: "Successfully Signed In",
                     icon: "success"
                 });
+
+                navigate(`${location.state ? location.state : "/"}`);
             })
             .catch(error => console.log(error))
     }

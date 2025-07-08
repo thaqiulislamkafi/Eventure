@@ -15,7 +15,10 @@ const Marathons = () => {
             </Helmet>
             
             <div className='w-[85.94vw] mx-auto my-30'>
-                <p className='text-4xl text-center poppins font-bold my-10'>All Events</p>
+                <p className='text-4xl text-center poppins font-bold mt-10'>All Events</p>
+                <p className='text-lg text-center poppins my-4 mb-16'>Explore a complete timeline of events, starting from the most recent ones. This page includes both upcoming and already held events to keep you informed and inspired.
+                </p>
+
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
 
                     {

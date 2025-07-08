@@ -14,7 +14,9 @@ const UpcomingEvent = () => {
     console.log(eventDatas);
     return (
         <div className='w-[85.94vw] mx-auto my-30'>
-            <p className='text-3xl text-start poppins font-semibold my-10'>Upcoming Events</p>
+            <p className='text-3xl text-start poppins font-semibold mt-10'>Upcoming Events</p>
+            <p className='text-lg text-start poppins text-gray-800 mt-3 mb-10 '>Discover the most exciting events happening soon in your town
+            </p>
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7'>
 
                 {
@@ -42,11 +44,11 @@ const ComingEvent = ({ event }) => {
                     <p className='font-bold my-2 text-xl'>{event.name}</p>
                    
                     <div className='flex  items-center justify-between'>
-                        <p className='text-gray-700 my-1 text-sm font-medium'> Registration Start  : {event.start_date}</p>
-                        {/* <p className='text-gray-700 my-1 text-sm font-medium'> Date : {event.date}</p> */}
+                        <p className='text-gray-700 my-1 text-sm font-medium'> Event Start  : {event.event_start}</p>
+                        {/* <p className='text-gray-700 my-1 text-sm font-medium'>Event Date : {event.event_start}</p> */}
                     </div>
                     <p className='text-gray-700 my-1 text-sm '> Registration End : <span className='text-[#23BE0A] font-bold'>{event.deadline_date}</span></p>
-                    <p className='text-sm'>Details: {event.details.split(' ').slice(0,16).join(' ')}..</p>
+                    <p className='text-sm'>Details: {event.details.split(' ').slice(0,8).join(' ')}..</p>
                     <div>
                         <Link to={`/eventdetails/${event._id}`}>
                             <button className='btn rounded-4xl  my-2 btn-sm'>View more</button>

@@ -61,25 +61,5 @@ An intuitive admin panel that helps manage events, users, and roles with protect
 
 ---
 
-## 🚀 Getting Started (Development)
-
-### Prerequisites
-
-- Node.js & npm
-- MongoDB database (local/cloud)
-- Firebase project setup
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/your-username/eventure.git
-cd eventure
-
-# Install frontend dependencies
-cd client
-npm install
-
-# Install backend dependencies
-cd ../server
-npm install
+ Author
+> Thaqi Ul Islam Kafi
