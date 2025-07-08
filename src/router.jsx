@@ -50,7 +50,7 @@ const router = createBrowserRouter([
                 element: <PrivateRoute><MarathonRegistration /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
                 loader: ({ params }) => fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${params.id}`),
-                errorElement : <Error/>
+                errorElement: <Error />
             },
             {
                 path: 'eventdetails/:id',
@@ -62,21 +62,27 @@ const router = createBrowserRouter([
                 path: 'dashboard',
                 element: <PrivateRoute><Dashboard /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
-        
+
                 children: [
                     {
                         // index: true,
-                        path : 'myMarathons',
-                        element: <MyMarathons />
+                        path: 'myMarathons',
+                        element: <MyMarathons />,
+                        hydrateFallbackElement: <Loading />
+
                     },
                     {
                         path: 'addMarathon',
-                        element: <AddMarathon />
+                        element: <AddMarathon />,
+                        hydrateFallbackElement: <Loading />
+
                     },
                     {
                         path: 'myapply',
                         element: <MyApply />,
-        
+                        hydrateFallbackElement: <Loading />
+
+
                     }
                 ]
             },
@@ -84,7 +90,7 @@ const router = createBrowserRouter([
         ]
 
     },
-    
+
     {
         path: '*',
         element: <Error />

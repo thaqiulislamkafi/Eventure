@@ -4,6 +4,7 @@ import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
 import { AuthContext } from './Components/Provider/AuthProvider';
 import { Helmet } from 'react-helmet-async';
+import Error from './Components/Error';
 
 const MarathonRegistration = () => {
 
@@ -13,6 +14,10 @@ const MarathonRegistration = () => {
     const [count, setCount] = useState(marathon.count)
 
         console.log(count) ;
+
+        if (!marathon.start_date) {
+            return <Error />
+        }
     const handleRegistration = (e) => {
         setCount(count +1 ) ;
         e.preventDefault();

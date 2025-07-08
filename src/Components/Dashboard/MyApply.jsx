@@ -7,6 +7,7 @@ import Swal from 'sweetalert2';
 import axios from 'axios';
 import UpdateApply from './UpdateApply';
 import { Helmet } from 'react-helmet-async';
+import { Loading } from '../Provider/PrivateRoute';
 
 const MyApply = () => {
 
@@ -14,17 +15,27 @@ const MyApply = () => {
     const [marathons, setMarathons] = useState(null);
     const [search, setSearch] = useState(null);
 
+    const [loading, setLoading] = useState(false);
+
     useEffect(() => {
+        setLoading(true)
+
         fetch(`https://assignment-11-server-site-silk-one.vercel.app/myapply?email=${user?.email}&search=${search}`, {
-            headers : {
-                authorization : `Bearer ${user?.accessToken}`
+            headers: {
+                authorization: `Bearer ${user?.accessToken}`
             }
         })
             .then(res => res.json())
-            .then(data => setMarathons(data))
+            .then(data => {
+                setMarathons(data) ;
+                setLoading(false)
+            })
     }, [search])
 
     // console.log(search)
+
+    if(loading)
+            return <Loading/>
     return (
         <div>
 

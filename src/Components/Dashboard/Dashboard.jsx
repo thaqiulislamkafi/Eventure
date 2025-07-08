@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { use } from 'react';
 import LeftSide from './LeftSide';
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useNavigation } from 'react-router';
 import { Helmet } from 'react-helmet-async';
+import { AuthContext } from '../Provider/AuthProvider';
+import { Loading } from '../Provider/PrivateRoute';
+
+
 
 const Dashboard = () => {
+
+    const { loading } = use(AuthContext)
+    const navigation = useNavigation() ;
+    const isNavigating = Boolean(navigation.location);
+
+    if (loading)
+        return <Loading />
+
     return (
         <div>
 
@@ -26,6 +38,7 @@ const Dashboard = () => {
                 </div>
 
                 <aside className='col-span-9 bg-gray-50 rounded-2xl overflow-x-auto'>
+                {isNavigating && <Loading />}
                     <Outlet></Outlet>
                 </aside>
             </div>

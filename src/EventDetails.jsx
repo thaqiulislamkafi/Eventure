@@ -8,7 +8,7 @@ import { Helmet } from 'react-helmet-async';
 const EventDetails = () => {
 
     const event = useLoaderData();
-    console.log(event);
+    // console.log(event);
 
 
     const [regiOpen, setRegiOpen] = useState(false)

@@ -8,25 +8,37 @@ import Swal from 'sweetalert2';
 import UpdateMarathon from './UpdateMarathon';
 import { RxCross2 } from "react-icons/rx";
 import { Helmet } from 'react-helmet-async';
+import { Loading } from '../Provider/PrivateRoute';
 
 
 const MyMarathons = () => {
 
     const { user } = use(AuthContext);
+    const [loading, setLoading] = useState(false);
+
 
     const [marathons, setMarathons] = useState();
 
     useEffect(() => {
-
+        setLoading(true)
         fetch(`https://assignment-11-server-site-silk-one.vercel.app/postedEvents?email=${user?.email}`, {
             headers: {
                 authorization: `Bearer ${user?.accessToken}`
             }
         })
             .then(res => res.json())
-            .then(data => setMarathons(data))
+            .then(data => {
+                setMarathons(data) ;
+                setLoading(false) ;
+            })
+
 
     }, [])
+
+    if(loading)
+        return <Loading/>
+
+
 
     return (
         <div>
@@ -36,6 +48,7 @@ const MyMarathons = () => {
 
             <div className='my-10'>
                 <p className='text-center text-2xl font-bold my-3'>My Marathons</p>
+
 
                 <div className="overflow-x-auto">
                     <table className="table">
