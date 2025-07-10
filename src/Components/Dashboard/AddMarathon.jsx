@@ -61,7 +61,7 @@ const AddMarathon = () => {
             <div className='my-10 lg:mx-10'>
                 <p className='text-center font-bold text-2xl'>Add Marathon</p>
 
-                <form onSubmit={handleAddMarathon} className="fieldset  border-base-300 rounded-box  border p-4 gird grid-cols-1 lg:grid-cols-2 gap-5 my-10">
+                <form onSubmit={handleAddMarathon} className="fieldset  border-base-300 rounded-box  border p-4 gird grid-cols-1 md:grid-cols-2  gap-5 my-10">
 
                     <div className='flex flex-col gap-2'>
                         <label className="label">Event Name</label>
@@ -126,12 +126,17 @@ const AddMarathon = () => {
                         <input type="text" name='event_user' className="input  w-full" defaultValue={user.email} placeholder="Enter User email" />
                     </div>
 
-                    <div className='flex flex-col gap-2 lg:col-span-2'>
+                    <div className='flex flex-col gap-2 '>
                         <label className="label">Event Thumbnail</label>
                         <input type="text" name='thumbnail' className="input w-full " placeholder="Enter Event Thumbnail" />
                     </div>
 
-                    <button className='w-full btn lg:col-span-2'>Submit</button>
+                    <div className='flex flex-col gap-2'>
+                        <label className="label">Registration Count</label>
+                        <input type="text" className="input  w-full" value='0' placeholder="" />
+                    </div>
+
+                    <button className='w-full btn md:col-span-2'>Submit</button>
                 </form>
             </div>
         </div>

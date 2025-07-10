@@ -63,7 +63,11 @@ const Navbar = () => {
                         <ul className="Nav-mid  menu-horizontal px-1">
                             <li><NavLink to={'/'}>Home</NavLink></li>
                             <li><NavLink to={'/marathons'}>Marathons</NavLink> </li>
-                            <li><NavLink to={'/dashboard/myMarathons'}>Dashboard</NavLink></li>
+                            {
+                                user && 
+                                <li><NavLink to={'/dashboard/myMarathons'}>Dashboard</NavLink></li>
+                            }
+                           
                         </ul>
                     </div>
 

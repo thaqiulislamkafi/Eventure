@@ -12,7 +12,7 @@ const UpdateApply = ({ marathon }) => {
         const UpdatedForm = Object.fromEntries(formData.entries());
         console.log(UpdatedForm)
 
-        
+
         axios.patch(`https://assignment-11-server-site-silk-one.vercel.app/updateApply/${marathon._id}`, UpdatedForm)
             .then(res => {
                 console.log(res)
@@ -57,9 +57,23 @@ const UpdateApply = ({ marathon }) => {
                         </div>
                     </div>
 
-                    <div className='flex flex-col gap-2 my-1'>
-                        <label className="label">Your Github Profile Link</label>
-                        <input type="text" className="input w-full rounded-3xl" name='git_link' defaultValue={marathon.git_link} placeholder="Github Profile Link" />
+                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-2 w-full'>
+                        <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">Your Github Profile Link</label>
+                            <input type="text" className="input w-full rounded-3xl" name='git_link' defaultValue={marathon.git_link} placeholder="Github Profile Link" />
+                        </div>
+
+                        <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">Your Contact</label>
+                            <input type="number" className="input w-full rounded-3xl" name='contact' defaultValue={marathon.contact} placeholder="Your Contact" />
+                        </div>
+
+                        <div className='flex flex-col gap-2 my-1 lg:col-span-2'>
+                            <label className="label">Your Email</label>
+                            <input type="email" className="input w-full rounded-3xl" value={marathon.event_user} placeholder="Email" />
+                        </div>
+
+
                     </div>
 
                     <button className='btn rounded-3xl my-4 btn-outline w-full'>Update</button>

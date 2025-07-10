@@ -11,7 +11,7 @@ const MarathonRegistration = () => {
 
     const { user } = use(AuthContext)
     const [loading, setLoading] = useState(false);
-    const [marathon, setMarathon] = useState('') ;
+    const [marathon, setMarathon] = useState('');
 
     const { marathon_id } = useParams();
     const [count, setCount] = useState(marathon.count)
@@ -33,14 +33,14 @@ const MarathonRegistration = () => {
     }, [])
 
 
-    if(loading)
-        return <Loading/>
+    if (loading)
+        return <Loading />
 
     if (!marathon.start_date) {
         return <Error />
     }
     const handleRegistration = (e) => {
-        
+
         setCount(count + 1);
         e.preventDefault();
         const form = e.target;
@@ -110,10 +110,22 @@ const MarathonRegistration = () => {
                         </div>
                     </div>
 
-                    <div className='flex flex-col gap-2 my-1'>
-                        <label className="label">Your Github Profile Link</label>
-                        <input type="text" className="input w-full rounded-3xl" name='git_link' placeholder="Github Profile Link" />
+                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-2 w-full '>
+                        <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">Your Github Profile Link</label>
+                            <input type="text" className="input w-full rounded-3xl" name='git_link' placeholder="Github Profile Link" />
+                        </div>
+
+                        <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">Your Contact No</label>
+                            <input type="number" className="input w-full rounded-3xl" name='contact' placeholder="Contact" />
+                        </div>
                     </div>
+
+                    <div className='flex flex-col gap-2 my-1'>
+                            <label className="label">Your Email</label>
+                            <input type="email" className="input w-full rounded-3xl" value={user.email}  placeholder="Email" />
+                        </div>
 
                     <button className='btn rounded-3xl my-4 btn-outline w-full'>Registration</button>
                 </form>
