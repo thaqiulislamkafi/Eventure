@@ -1,22 +1,44 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useLoaderData } from 'react-router';
+import React, { use, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router';
 import Error from './Components/Error';
 import { CountdownCircleTimer } from 'react-countdown-circle-timer'
 import CountDown from './Components/Dashboard/MainSide';
 import { Helmet } from 'react-helmet-async';
+import { AuthContext } from './Components/Provider/AuthProvider';
+import { Loading } from './Components/Provider/PrivateRoute';
 
 const EventDetails = () => {
 
-    const event = useLoaderData();
-    // console.log(event);
+    // const event = useLoaderData()
 
-
+    const { user,loading } = use(AuthContext)
+    
     const [regiOpen, setRegiOpen] = useState(false)
+    const [marathonloading, setMarathonloading] = useState(false);
+    const [event, setEvent] = useState('') ;
+    const {event_id } = useParams();
+    // console.log(marathon_id)
+
     const now =  Date.now();
     // console.log(now) ;
-    const remainningTime = Math.floor((new Date(event.deadline_date) - now) / 1000)
 
-    console.log(remainningTime)
+
+    useEffect(() => {
+        setMarathonloading(true)
+        fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${event_id}`, {
+            headers: {
+                authorization: `Bearer ${user?.accessToken}`
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+                setEvent(data);
+                setMarathonloading(false);
+
+            })
+
+            
+    }, [])
 
 
     useEffect(() => {
@@ -25,12 +47,23 @@ const EventDetails = () => {
             setRegiOpen(now >= new Date(event.start_date) && now <= new Date(event.deadline_date))
         }
         data();
-    }, [])
+    }, [event])
 
-    if (!event.start_date) {
+    if(loading || marathonloading)
+        return <Loading/> 
+
+    const remainningTime = Math.floor((new Date(event.deadline_date) - now) / 1000)
+
+    console.log(remainningTime)
+
+
+
+    if (!event?.start_date) {
         return <Error />
     }
 
+
+    
 
     const Marathon_Outlet = 'my-10 p-5 md:p-7 border-2 border-gray-200 rounded-xl flex flex-col md:flex-row md:items-center gap-8 font-medium';
 

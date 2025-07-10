@@ -15,8 +15,6 @@ const MyMarathons = () => {
 
     const { user } = use(AuthContext);
     const [loading, setLoading] = useState(false);
-
-
     const [marathons, setMarathons] = useState();
 
     useEffect(() => {

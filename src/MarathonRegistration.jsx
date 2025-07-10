@@ -1,25 +1,47 @@
 import axios from 'axios';
-import React, { use, useState } from 'react';
-import { useLoaderData } from 'react-router';
+import React, { use, useEffect, useState } from 'react';
+import { useLoaderData, useParams } from 'react-router';
 import Swal from 'sweetalert2';
 import { AuthContext } from './Components/Provider/AuthProvider';
 import { Helmet } from 'react-helmet-async';
 import Error from './Components/Error';
+import { Loading } from './Components/Provider/PrivateRoute';
 
 const MarathonRegistration = () => {
 
-    const marathon = useLoaderData();
-
     const { user } = use(AuthContext)
+    const [loading, setLoading] = useState(false);
+    const [marathon, setMarathon] = useState('') ;
+
+    const { marathon_id } = useParams();
     const [count, setCount] = useState(marathon.count)
 
-        console.log(count) ;
+    useEffect(() => {
+        setLoading(true)
 
-        if (!marathon.start_date) {
-            return <Error />
-        }
+        fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${marathon_id}`, {
+            headers: {
+                authorization: `Bearer ${user?.accessToken}`
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+                setMarathon(data);
+                setLoading(false);
+
+            })
+    }, [])
+
+
+    if(loading)
+        return <Loading/>
+
+    if (!marathon.start_date) {
+        return <Error />
+    }
     const handleRegistration = (e) => {
-        setCount(count +1 ) ;
+        
+        setCount(count + 1);
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
@@ -41,10 +63,10 @@ const MarathonRegistration = () => {
             })
             .catch(error => console.log(error))
 
-        
-        console.log(count) ;
 
-        axios.patch(`https://assignment-11-server-site-silk-one.vercel.app/updateCount/${marathon._id}`, { count: count + 1})
+        console.log(count);
+
+        axios.patch(`https://assignment-11-server-site-silk-one.vercel.app/updateCount/${marathon._id}`, { count: count + 1 })
             .then((res) => {
                 console.log(res)
             })
@@ -59,7 +81,7 @@ const MarathonRegistration = () => {
             <Helmet>
                 <title>Marathon Registration</title>
             </Helmet>
-            
+
             <div className='w-[85.94vw] mx-auto sora-font flex justify-center'>
 
                 <form onSubmit={handleRegistration} className="fieldset bg-base-200 border-base-300 rounded-box w-lg border p-4 my-12 lg:px-10">

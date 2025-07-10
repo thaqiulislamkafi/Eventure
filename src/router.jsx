@@ -18,7 +18,7 @@ const router = createBrowserRouter([
     {
         path: '/',
         element: <Home />,
-        errorElement: <Error />,
+        // errorElement: <Error />,
         hydrateFallbackElement: <Loading />,
         children: [
             {
@@ -32,7 +32,6 @@ const router = createBrowserRouter([
                 element: <PrivateRoute><Marathons /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
 
-                loader: () => fetch('https://assignment-11-server-site-silk-one.vercel.app/allevents')
             },
             {
                 path: 'signin',
@@ -47,17 +46,18 @@ const router = createBrowserRouter([
 
             },
             {
-                path: 'marathonRegistration/:id',
+                path: 'marathonRegistration/:marathon_id',
                 element: <PrivateRoute><MarathonRegistration /></PrivateRoute>,
                 hydrateFallbackElement: <Loading />,
-                loader: ({ params }) => fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${params.id}`),
                 errorElement: <Error />
             },
             {
-                path: 'eventdetails/:id',
+                path: 'eventdetails/:event_id',
                 element: <PrivateRoute><EventDetails /></PrivateRoute>,
-                loader: ({ params }) => fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${params.id}`),
-                errorElement: <Error />
+                // loader: ({ params }) => fetch(`https://assignment-11-server-site-silk-one.vercel.app/marathon/${params.event_id}`),
+                errorElement: <Error />,
+                hydrateFallbackElement: <Loading />,
+
             },
             {
                 path: 'dashboard',
